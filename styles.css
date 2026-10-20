@@ -427,8 +427,8 @@ p { margin: 0; }
 @media (max-width: 560px) {
   .nav { padding-left: 16px; padding-right: 16px; }
   .nav__links { gap: 12px; font-size: 0.85rem; }
-  .nav__links a[href$="index.html"]:not(.btn),
-  .nav__links a[href*="legal/privacy_policy"] { display: none; } /* logo links home; Legal stays in the footer */
+  .nav__links .nav__home,
+  .nav__links .nav__legal { display: none; } /* logo links home; Legal stays in the footer */
 }
 
 /* Imported policy text */
@@ -513,3 +513,12 @@ p { margin: 0; }
 
 /* a little more room between each checklist and its "Ideal for" line */
 .tier__ideal { margin-top: 16px; }
+
+/* Phones: show each tier's image between its heading and its bullet points */
+@media (max-width: 760px) {
+  .tier--media .tier__body { display: contents; }
+  .tier--media .tier__main { order: 1; }
+  .tier--media .tier__media, .tier--flip .tier__media { order: 2; }
+  .tier--media .tier__list { order: 3; }
+  .tier--media .tier__ideal { order: 4; margin-top: 0; }
+}
