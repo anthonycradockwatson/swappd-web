@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["VLKFR6M893.Oleksandr.Gribov.Carfusion"],
+        "components": [
+          { "/": "/try" },
+          { "/": "/try/" }
+        ]
+      },
+      {
+        "appIDs": ["VLKFR6M893.Oleksandr.Gribov.Carfusion.staging"],
+        "components": [
+          { "/": "/try-staging" },
+          { "/": "/try-staging/" }
+        ]
+      }
+    ]
+  }
+}
