@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Series 6 — Forge Wheels (sample page)</title>
+  <title>Luxury Mesh — Forge Wheels (sample page)</title>
   <!-- Sample manufacturer product page used to illustrate the Swappd Try On integration. Fictional brand, no real products. -->
   <style>
     :root { --ink: #111317; --muted: #6b7078; --line: #e4e6ea; --soft: #f3f4f6; }
@@ -73,6 +73,24 @@
     .specs div span { display: block; color: var(--muted); margin-bottom: 4px; }
     .specs div b { font-weight: 600; font-size: 15px; }
 
+    .btn--ar .row { flex-wrap: wrap; justify-content: center; }
+
+    .tryon { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 22px; background: #0D1B2A; color: #fff; text-align: center; overflow: auto; box-shadow: 0 30px 70px -20px rgba(0,0,0,.6); }
+    .tryon::backdrop { background: rgba(10,14,20,.65); backdrop-filter: blur(4px); }
+    .tryon video { display: block; width: auto; height: clamp(260px, calc(100dvh - 420px), 580px); aspect-ratio: 1080 / 2125; object-fit: cover; margin: 18px auto 0; border-radius: 18px; background: #000; }
+    .tryon h2 { margin: 18px 24px 6px; font-size: 24px; }
+    .tryon p { margin: 0 32px; font-size: 15px; line-height: 1.5; color: #A6B8C1; }
+    .tryon .close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+    .tryon .scan { padding: 14px 20px 20px; }
+    .tryon .qr { display: block; width: 188px; height: 188px; margin: 0 auto 10px; border-radius: 12px; }
+    .tryon .open { display: none; margin: 18px 20px 20px; padding: 15px; border-radius: 12px; background: #fff; color: #0D1B2A; font-weight: 600; font-size: 15px; }
+    /* A phone can't scan its own screen, so it gets a button instead of the QR code. */
+    @media (pointer: coarse) {
+      .tryon .scan { display: none; }
+      .tryon .open { display: block; }
+      .tryon video { height: clamp(260px, calc(100dvh - 260px), 580px); }
+    }
+
     @media (max-width: 900px) {
       header, .crumbs, .product { padding-left: 20px; padding-right: 20px; }
       nav { display: none; }
@@ -90,19 +108,19 @@
     <div class="icons"><a href="#">Search</a><a href="#">Account</a><a href="#">Cart (0)</a></div>
   </header>
 
-  <div class="crumbs">Wheels / Flow-formed / <b>Series 6</b></div>
+  <div class="crumbs">Wheels / Flow-formed / <b>Luxury Mesh</b></div>
 
   <main class="product">
     <div class="stage">
       <span class="tag">Flow-formed · 1-piece</span>
       <span class="artag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M12 7.5l4 2.2v4.6l-4 2.2-4-2.2V9.7z"/><path d="M8 9.7l4 2.3 4-2.3M12 12v4.5"/></svg>AR ready</span>
-      <img id="wheel" src="wheel-bronze.png" alt="Series 6 wheel in bronze">
+      <img id="wheel" src="wheel-bronze.png" alt="Luxury Mesh wheel in bronze">
       <div class="thumbs"><span></span><span></span><span></span><span></span></div>
     </div>
 
     <div class="info">
       <p class="eyebrow">Series</p>
-      <h1>Series 6</h1>
+      <h1>Luxury Mesh</h1>
       <p class="price">$640 <small>each · set of 4 available</small></p>
       <p class="desc">A lightweight flow-formed multi-spoke built for street and track. Fine, intricate spokes and a deep concave face in your choice of finish.</p>
 
@@ -122,9 +140,11 @@
       </div>
 
       <div class="actions">
-        <button class="btn btn--ar">
-          <span class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><text x="12" y="15.2" text-anchor="middle" font-size="8.6" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" fill="currentColor" stroke="none" letter-spacing="-.2">AR</text></svg>Try on your car<span class="ar-by">powered by <img class="ar-logo" src="swappd-logo-light.png" alt="Swappd"></span></span>
+        <button class="btn btn--ar" id="tryOnButton" aria-haspopup="dialog">
+          <span class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><text x="12" y="15.2" text-anchor="middle" font-size="8.6" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" fill="currentColor" stroke="none" letter-spacing="-.2">AR</text></svg>Customize and try on<span class="ar-by">via <img class="ar-logo" src="swappd-logo-light.png" alt="Swappd"></span></span>
         </button>
+        <!-- The link-only integration: exactly what a vendor would paste. -->
+        <a class="btn btn--secondary" href="https://swappd.app/try?item=hre_p200&amp;utm_source=demo-page" target="_blank" rel="noopener">Customize and try on (link)</a>
         <button class="btn btn--secondary">Add to cart</button>
       </div>
 
@@ -137,7 +157,38 @@
     </div>
   </main>
 
+  <dialog class="tryon" id="tryOn" aria-labelledby="tryOnTitle">
+    <button class="close" aria-label="Close">×</button>
+    <video src="../assets/try-demo.mp4" muted loop playsinline preload="none"></video>
+    <h2 id="tryOnTitle">Virtual try on</h2>
+    <p>Visualize all the finish options and preview directly on your car</p>
+    <div class="scan">
+      <img class="qr" id="qr" src="qr.png" alt="QR code that opens this wheel in Swappd">
+      <p>iOS</p>
+    </div>
+    <a class="open" id="openLink">Open in Swappd</a>
+  </dialog>
+
   <script>
+    // The demo wheel in the app. The QR image encodes the same link.
+    const appLink = 'https://swappd.app/try?item=hre_p200&utm_source=demo-page';
+
+    const dialog = document.getElementById('tryOn');
+    const video = dialog.querySelector('video');
+    document.getElementById('tryOnButton').addEventListener('click', () => {
+      document.getElementById('openLink').href = appLink;
+      dialog.showModal();
+      video.play().catch(() => {});
+    });
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    // A click on the dialog element itself is a click on the backdrop around its content.
+    dialog.addEventListener('click', e => {
+      const box = dialog.getBoundingClientRect();
+      const outside = e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+      if (e.target === dialog && outside) dialog.close();
+    });
+    dialog.addEventListener('close', () => video.pause());
+
     // Swatches swap the wheel finish; size buttons toggle selection.
     document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.swatch').forEach(x => x.setAttribute('aria-pressed', 'false'));
@@ -145,7 +196,7 @@
       document.getElementById('finishName').textContent = b.dataset.name;
       const img = document.getElementById('wheel');
       img.src = b.dataset.img;
-      img.alt = 'Series 6 wheel in ' + b.dataset.name.toLowerCase();
+      img.alt = 'Luxury Mesh wheel in ' + b.dataset.name.toLowerCase();
     }));
     document.querySelectorAll('.size').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('.size').forEach(x => x.setAttribute('aria-pressed', 'false'));

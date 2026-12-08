@@ -14,6 +14,23 @@
   <meta name="theme-color" content="#0D1B2A">
   <link rel="icon" href="/assets/logo-white.png">
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    [hidden] { display: none !important; }
+    .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px 72px; padding: 130px 20px 70px; text-align: center; }
+    .try video { display: block; height: clamp(360px, calc(100vh - 220px), 640px); aspect-ratio: 1080 / 2125; max-width: 100%; object-fit: cover; border-radius: 24px; background: #000; }
+    .try__copy { max-width: 400px; display: flex; flex-direction: column; align-items: center; }
+    .try h1 { font-size: clamp(2.2rem, 4vw, 3rem); }
+    .try .lede { margin-top: 18px; }
+    .try__qr { margin-top: 32px; }
+    .try__qr img { display: block; width: 200px; height: 200px; margin: 0 auto 10px; border-radius: 14px; image-rendering: pixelated; }
+    .try .hero__cta { justify-content: center; margin-top: 28px; }
+    .try #open-app { display: none; }
+    /* A phone can't scan its own screen, so it gets a button instead of the QR code. */
+    @media (pointer: coarse) {
+      .try__qr { display: none; }
+      .try #open-app:not([hidden]) { display: inline-flex; }
+    }
+  </style>
 </head>
 <body>
 
@@ -24,13 +41,16 @@
   </header>
 
   <main>
-    <!-- Shown when an item link opens in a browser instead of the app. -->
-    <section class="page-hero">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="page-hero__copy">
-        <p class="eyebrow">Try it on</p>
-        <h1>See it on your car</h1>
-        <p class="lede">Preview wheels and body kits on your own car in augmented reality. Free on iPhone.</p>
+    <!-- Shown when an item or build link opens in a browser instead of the app. -->
+    <section class="try">
+      <video src="/assets/try-demo.mp4" poster="/assets/try-demo-poster.jpg" autoplay muted loop playsinline></video>
+      <div class="try__copy">
+        <h1>Virtual try on</h1>
+        <p class="lede">Visualize all the finish options and preview directly on your car</p>
+        <div class="try__qr" id="scan" hidden>
+          <img id="qr" alt="QR code that opens this in Swappd">
+          <p>iOS</p>
+        </div>
         <div class="hero__cta">
           <a id="open-app" class="btn" hidden>Open in Swappd</a>
           <a href="https://apps.apple.com/app/id6758308353" class="btn btn--ghost" rel="noopener">Get the app</a>
@@ -49,9 +69,18 @@
     <p>&copy; 2026 Swappd. All rights reserved.</p>
   </footer>
 
+  <script src="/assets/vendor/qrcode-generator-1.4.4.js"></script>
   <script>
-    // In-app browsers often skip universal links, so offer the app's own scheme too.
-    if (new URLSearchParams(location.search).get("item")) {
+    const params = new URLSearchParams(location.search);
+    if (params.get("item") || params.get("build")) {
+      // The phone that scans this follows the same link, so it opens the app or comes here.
+      const code = qrcode(0, "M");
+      code.addData("https://swappd.app/try" + location.search);
+      code.make();
+      document.getElementById("qr").src = code.createDataURL(8, 32);
+      document.getElementById("scan").hidden = false;
+
+      // In-app browsers often skip universal links, so offer the app's own scheme too.
       const openApp = document.getElementById("open-app");
       openApp.href = "swappd://try" + location.search;
       openApp.hidden = false;
