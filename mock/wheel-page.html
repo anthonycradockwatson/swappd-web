@@ -76,7 +76,11 @@
     .btn--ar .row { flex-wrap: wrap; justify-content: center; }
 
     .tryon { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 22px; background: #0D1B2A; color: #fff; text-align: center; overflow: auto; box-shadow: 0 30px 70px -20px rgba(0,0,0,.6); }
-    .tryon::backdrop { background: rgba(10,14,20,.65); backdrop-filter: blur(4px); }
+    .tryon { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 12; }
+    /* A separate scrim instead of the modal backdrop, so the try-on button can sit above it, unblurred. */
+    .scrim { position: fixed; inset: 0; z-index: 10; background: rgba(10,14,20,.65); backdrop-filter: blur(1px); }
+    .scrim[hidden] { display: none; }
+    #tryOnButton { z-index: 11; }
     .tryon video { display: block; width: auto; height: clamp(260px, calc(100dvh - 420px), 580px); aspect-ratio: 1080 / 2125; object-fit: cover; margin: 18px auto 0; border-radius: 18px; background: #000; }
     .tryon h2 { margin: 18px 24px 6px; font-size: 24px; }
     .tryon p { margin: 0 32px; font-size: 15px; line-height: 1.5; color: #A6B8C1; }
@@ -89,6 +93,16 @@
       .tryon .scan { display: none; }
       .tryon .open { display: block; }
       .tryon video { height: clamp(260px, calc(100dvh - 260px), 580px); }
+    }
+
+    /* Desktop: a popover above the button, video beside the QR code so it stays short. */
+    @media (min-width: 700px) and (pointer: fine) {
+      .tryon[open] { display: grid; grid-template-columns: 200px 1fr; align-items: center; width: 520px; margin: 0; inset: auto; }
+      .tryon video { width: 180px; height: auto; margin: 16px 0 16px 16px; }
+      .tryon h2 { margin: 0 20px 6px; }
+      .tryon p { margin: 0 24px; font-size: 14px; }
+      .tryon .scan { padding: 16px 20px 0; }
+      .tryon .qr { width: 160px; height: 160px; }
     }
 
     @media (max-width: 900px) {
@@ -143,8 +157,6 @@
         <button class="btn btn--ar" id="tryOnButton" aria-haspopup="dialog">
           <span class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><text x="12" y="15.2" text-anchor="middle" font-size="8.6" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" fill="currentColor" stroke="none" letter-spacing="-.2">AR</text></svg>Customize and try on<span class="ar-by">via <img class="ar-logo" src="swappd-logo-light.png" alt="Swappd"></span></span>
         </button>
-        <!-- The link-only integration: exactly what a vendor would paste. -->
-        <a class="btn btn--secondary" href="https://swappd.app/try?item=hre_p200&amp;utm_source=demo-page" target="_blank" rel="noopener">Customize and try on (link)</a>
         <button class="btn btn--secondary">Add to cart</button>
       </div>
 
@@ -157,9 +169,11 @@
     </div>
   </main>
 
+  <div class="scrim" id="scrim" hidden></div>
   <dialog class="tryon" id="tryOn" aria-labelledby="tryOnTitle">
     <button class="close" aria-label="Close">×</button>
     <video src="../assets/try-demo.mp4" muted loop playsinline preload="none"></video>
+    <div class="details">
     <h2 id="tryOnTitle">Virtual try on</h2>
     <p>Visualize all the finish options and preview directly on your car</p>
     <div class="scan">
@@ -167,6 +181,7 @@
       <p>iOS</p>
     </div>
     <a class="open" id="openLink">Open in Swappd</a>
+    </div>
   </dialog>
 
   <script>
@@ -175,19 +190,32 @@
 
     const dialog = document.getElementById('tryOn');
     const video = dialog.querySelector('video');
+    const scrim = document.getElementById('scrim');
     document.getElementById('tryOnButton').addEventListener('click', () => {
       document.getElementById('openLink').href = appLink;
-      dialog.showModal();
+      scrim.hidden = false;
+      dialog.show();
+      placeAboveButton();
       video.play().catch(() => {});
     });
+    function placeAboveButton() {
+      if (!dialog.open || !matchMedia('(min-width: 700px) and (pointer: fine)').matches) {
+        dialog.style.left = dialog.style.top = '';
+        return;
+      }
+      const button = document.getElementById('tryOnButton').getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = dialog;
+      const left = button.left + button.width / 2 - width / 2;
+      dialog.style.left = Math.max(16, Math.min(left, document.documentElement.clientWidth - width - 16)) + 'px';
+      dialog.style.top = Math.max(16, button.top - height - 12) + 'px';
+    }
+    addEventListener('resize', placeAboveButton);
+
     dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-    // A click on the dialog element itself is a click on the backdrop around its content.
-    dialog.addEventListener('click', e => {
-      const box = dialog.getBoundingClientRect();
-      const outside = e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
-      if (e.target === dialog && outside) dialog.close();
-    });
-    dialog.addEventListener('close', () => video.pause());
+    scrim.addEventListener('click', () => dialog.close());
+    addEventListener('keydown', e => { if (e.key === 'Escape' && dialog.open) dialog.close(); });
+    addEventListener('scroll', placeAboveButton, { passive: true });
+    dialog.addEventListener('close', () => { scrim.hidden = true; video.pause(); });
 
     // Swatches swap the wheel finish; size buttons toggle selection.
     document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', () => {
