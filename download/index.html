@@ -8,6 +8,20 @@
   <meta name="theme-color" content="#0D1B2A">
   <link rel="icon" type="image/svg+xml" href="../assets/logo-white-favicon.svg">
   <link rel="stylesheet" href="../styles.css">
+  <style>
+    .page-hero { padding-top: 140px; padding-bottom: 64px; }
+    .page-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
+    .page-hero .hero__cta { margin-top: 28px; justify-content: center; }
+    .waitlist { padding-bottom: 80px; }
+    .waitlist__card { padding-top: 48px; }
+    .waitlist__card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .dl-qr { margin: 28px 0 0; text-align: center; }
+    .dl-qr[hidden] { display: none; }
+    .dl-qr img { width: 180px; height: 180px; margin: 0 auto 12px; border-radius: 16px; background: #fff; image-rendering: pixelated; }
+    /* One way in per device: the QR code on a computer, the button on a phone. The button stays if the code fails to load. */
+    @media (min-width: 761px) and (pointer: fine) { .page-hero__copy:has(.dl-qr:not([hidden])) .hero__cta { display: none; } }
+    @media (max-width: 760px), (pointer: coarse) { .dl-qr { display: none; } }
+  </style>
 </head>
 <body>
 
@@ -42,6 +56,10 @@
         <div class="hero__cta">
           <a href="https://apps.apple.com/us/app/swappd-custom-wheels-kits/id6758308353" class="btn btn--store" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download - iOS</a>
         </div>
+        <figure class="dl-qr" hidden>
+          <img id="qr" alt="QR code to download Swappd">
+          <figcaption><strong>iOS:</strong> Scan to download</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -65,5 +83,13 @@
   </footer>
 
   <script src="../main.js"></script>
+  <script src="../assets/vendor/qrcode-generator-1.4.4.js"></script>
+  <script>
+    const code = qrcode(0, 'M');
+    code.addData('https://apps.apple.com/app/id6758308353');
+    code.make();
+    document.getElementById('qr').src = code.createDataURL(8, 16);
+    document.querySelector('.dl-qr').hidden = false;
+  </script>
 </body>
 </html>

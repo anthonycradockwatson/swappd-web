@@ -8,9 +8,10 @@
   <meta name="theme-color" content="#0D1B2A">
   <link rel="icon" type="image/svg+xml" href="assets/logo-white-favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="partnerships/partnerships.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-
   <header class="nav">
     <a href="#top" class="nav__brand" aria-label="Swappd home">
       <img src="assets/logo-white.png" alt="Swappd">
@@ -29,75 +30,99 @@
           <a href="legal/contact-us/">Contact</a>
         </div>
       </details>
-      <a href="download/" class="btn btn--small">Download</a>
+      <a href="https://apps.apple.com/app/id6758308353" rel="noopener" class="btn btn--small">Download</a>
     </nav>
   </header>
 
   <main id="top">
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__copy reveal">
-        <p class="eyebrow">Augmented reality x car culture</p>
-        <h1>Virtual try on<br>for car enthusiasts</h1>
-        <p class="lede">Try on wheels and aero parts without leaving your driveway.</p>
+    <!-- 1. Hero: the app working on a real car -->
+    <section class="v2-hero">
+      <div class="v2-hero__copy">
+        <h1>Virtual try-on for car enthusiasts</h1>
+        <ul class="v2-claims">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><path d="M6 17v2M18 17v2M7 14h.01M17 14h.01"/></svg><div><h3>Works on any car</h3><p>No make, model or color restrictions</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l9-11h-6z"/></svg><div><h3>No AI-generated renders</h3><p>Instant visualization in augmented reality</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8.5h.01"/></svg><div><h3>Completely free</h3><p>No artificial limits. Experiment as much as you like</p></div></li>
+        </ul>
+        <div class="v2-actions"><a href="https://apps.apple.com/app/id6758308353" rel="noopener" class="btn">Download Swappd</a></div>
       </div>
+      <div class="v2-phone"><video src="videos/app-preview.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Trying different wheels on a car in AR"></video></div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="how" id="how">
-      <div class="how__head reveal">
-        <p class="eyebrow">The experience</p>
-        <h2>Bring your vision to life</h2>
+    <div class="lp home">
+      <section class="lp-section lp-section--raised v2-how" id="how">
+        <header class="lp-head home-head"><h2>The ultimate virtual builder</h2><p>Explore wheels and finishes in interactive 3D and see them on your car in augmented reality</p></header>
+        <ol class="v2-steps">
+          <li>
+            <div class="v2-phone"><img src="assets/how-scan.jpg" alt="The app marking the detected rear wheel on a car" loading="lazy" decoding="async"></div>
+            <div class="v2-step"><h3>Point at your car</h3><p>Swappd detects placement points automatically</p></div>
+          </li>
+          <li>
+            <div class="v2-phone"><img src="assets/how-fitted.jpg" alt="A new split five-spoke wheel fitted to the rear of a car in augmented reality" loading="lazy" decoding="async"></div>
+            <div class="v2-step"><h3>Try on</h3><p>Cycle through designs, finishes and sizes to find the best look for your car</p></div>
+          </li>
+          <li class="v2-bonus">
+            <div class="v2-phone"><img src="assets/how-forklift.jpg" alt="Gold mesh wheels tried on a forklift with Swappd" loading="lazy" decoding="async"></div>
+            <div class="v2-step"><h3>And yes, it’ll work on your car</h3><p>Even a forklift (kind of)</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 3. Finishes: one wheel, three finishes, and the tool that makes more -->
+      <section class="v2-finish" id="finishes">
+        <header class="lp-head home-head">
+          <h2>Complete customization</h2>
+          <p>Explore every finish offered by the manufacturer, or create your own custom look in Finish Lab</p>
+        </header>
+        <div class="v2-stage">
+          <div class="v2-split-wheel" role="img" aria-label="The Kyoto Five wheel shown in green, bronze and platinum">
+            <img src="assets/kyoto-five-green.png" alt="">
+            <img src="assets/kyoto-five-bronze.png" alt="">
+            <img src="assets/kyoto-five-platinum.png" alt="">
+          </div>
+          <figure class="device v2-lab"><div class="device__body"><img src="assets/home-finish-sliders.jpg" alt="Finish Lab with hue, saturation and brightness sliders"></div></figure>
+        </div>
+        <ul class="v2-benefits">
+          <li><h3>Realistic light and reflections</h3><p>Physically based rendering recreates how different finishes catch, reflect and diffuse light</p></li>
+          <li><h3>See every detail in interactive 3D</h3><p>Explore the wheel’s geometry, contours and intricate details from every angle</p></li>
+          <li><h3>Customize every detail</h3><p>Customize individual wheel parts, including the face, lip and hardware, with different colors and finishes like matte, chrome, satin or gloss</p></li>
+        </ul>
+      </section>
+
+      <!-- 4. Discover -->
+      <section class="lp-section" id="discover">
+        <div class="lp-wrap">
+          <header class="lp-head home-head">
+            <h2>Find wheels worth trying</h2>
+            <p>Explore independent brands, browse popular styles or take inspiration from real builds</p>
+          </header>
+          <div class="disc-grid">
+            <div class="disc-text disc-text--wheels"><h3>Collections and styles</h3><p>Explore product lines from independent makers or browse popular industry styles</p></div>
+            <figure class="disc-tile disc-tile--brands"><img src="assets/tile-brands.jpg" alt="Brand collections on the Browse screen" loading="lazy" decoding="async"></figure>
+            <figure class="disc-tile disc-tile--styles"><img src="assets/tile-styles.jpg" alt="The style library with wheel collections" loading="lazy" decoding="async"></figure>
+            <div class="disc-text disc-text--builds"><h3>Featured builds</h3><p>Explore parts from real builds and try them on your car</p></div>
+            <figure class="disc-tile disc-tile--builds"><img src="assets/tile-builds.jpg" alt="A grid of featured builds" loading="lazy" decoding="async"></figure>
+            <figure class="disc-tile disc-tile--detail">
+              <div class="disc-photo"><img src="assets/home-build-detail.jpg" alt="A featured Toyota Supra build with its parts listed" loading="lazy" decoding="async"></div>
+              <div class="disc-parts" aria-hidden="true"><img src="assets/home-build-detail.jpg" alt="" loading="lazy" decoding="async"></div>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="v2-end">
+      <div class="v2-end__panel">
+        <div class="v2-end__copy">
+          <h2>Get building</h2><p>Download Swappd for free on the App Store</p>
+          <a href="https://apps.apple.com/app/id6758308353" rel="noopener" class="btn">Download Swappd</a>
+        </div>
+        <figure class="v2-end__qr" hidden>
+          <img id="qr" alt="QR code to download Swappd">
+          <figcaption><strong>iOS:</strong> Scan to download</figcaption>
+        </figure>
       </div>
-
-      <article class="step step--left">
-        <div class="step__copy reveal">
-          <span class="step__num">STEP 01</span>
-          <h3>Point</h3>
-          <p>Simply point your camera - Swappd recognises supported parts automatically.</p>
-        </div>
-        <div class="step__media reveal">
-          <div class="phone" data-video="videos/step_1_video.MP4"><span class="phone__label">Video coming soon</span></div>
-        </div>
-      </article>
-
-      <article class="step step--right">
-        <div class="step__copy reveal">
-          <span class="step__num">STEP 02</span>
-          <h3>Modify</h3>
-          <p>Cycle through a catalog of iconic parts, changing sizes, finishes and tire profiles.</p>
-        </div>
-        <div class="step__media reveal">
-          <div class="phone" data-video="videos/step_2_video.MP4"><span class="phone__label">Video coming soon</span></div>
-        </div>
-      </article>
     </section>
-
-    <!-- CUSTOM FINISHES -->
-    <section class="finishes" id="finishes">
-      <div class="finishes__inner">
-        <div class="finishes__media finishes__media--pair reveal">
-          <div class="phone phone--img"><img src="assets/finish-lab.jpg" alt="The Swappd Finish Lab, with finish and colour options for a wheel" width="900" height="1658"></div>
-          <div class="phone phone--img"><img src="assets/finish-lab-2.jpg" alt="The Swappd Finish Lab, with hue, saturation and brightness sliders for a gold wheel" width="900" height="1667"></div>
-        </div>
-        <div class="finishes__copy reveal">
-          <p class="eyebrow">STEP 03</p>
-          <h2>Make it yours</h2>
-          <p class="lede">Go beyond stock colors - design your own finish, customizing every part of the wheel to make it trully stand out.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- DOWNLOAD -->
-    <section class="download">
-      <div class="reveal">
-        <h2><em>"No Stock Rides!"</em></h2>
-        <p class="lede">Start your build now</p>
-        <a href="download/" class="btn">Download</a>
-      </div>
-    </section>
-
   </main>
 
   <footer class="footer">
@@ -111,5 +136,16 @@
   </footer>
 
   <script src="main.js"></script>
+  <script src="assets/vendor/qrcode-generator-1.4.4.js"></script>
+  <script>
+    const code = qrcode(0, 'M');
+    code.addData('https://apps.apple.com/app/id6758308353');
+    code.make();
+    document.getElementById('qr').src = code.createDataURL(8, 16);
+    document.querySelector('.v2-end__qr').hidden = false;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+    }
+  </script>
 </body>
 </html>

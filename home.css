@@ -1,0 +1,204 @@
+/* Home page: three-step journey. Builds on partnerships/partnerships.css */
+.home .lp-section { padding-block: 48px; scroll-margin-top: 64px; }
+.home .eyebrow { margin-bottom: 8px; }
+.home-head { max-width: 640px; margin: 0 auto; text-align: center; }
+.home-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 40px 48px; margin-top: 36px; }
+.home-group { width: 220px; text-align: center; }
+.home-group--pair { width: 460px; }
+.home-group__shots { display: flex; justify-content: center; gap: 20px; }
+.home-group__shots .device, .home-video { flex: 1 1 0; max-width: 220px; margin: 0; }
+.home-group h3 { margin-top: 20px; font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.01em; }
+.home .home-group p { margin-top: 6px; font-size: 0.86rem; }
+.home-video .phone { width: 100%; border-radius: 34px; box-shadow: 0 0 0 5px #050c14, 0 0 0 6px rgba(166, 184, 193, 0.28), 0 26px 44px -20px rgba(0, 0, 0, 0.75); }
+.home-video .phone::before { height: 18px; top: 9px; }
+@media (max-width: 520px) { .home-group, .home-group--pair { width: 100%; } .home-group__shots { gap: 16px; } .home-group:not(.home-group--pair) .home-group__shots { padding: 0 18%; } }
+@media (min-width: 521px) { .home-group { width: 200px; } .home-group--pair { width: 420px; } .home-row { column-gap: 32px; } .home-group__shots { gap: 16px; } }
+.home-group__shots .device { max-width: 200px; }
+/* See it on your car: numbered steps with an arrow from one to the next */
+.home .home-group .home-step { display: inline-block; margin-top: 18px; padding: 4px 12px; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.home-step + h3 { margin-top: 10px; }
+.home-arrow { width: 70px; align-self: center; color: var(--accent); }
+@media (max-width: 599px) { .home-arrow { display: none; } }
+/* Customize: three phones under one caption */
+@media (min-width: 521px) { .home-group--trio { width: 100%; max-width: 660px; } }
+/* Breathing room between phones and their captions */
+.home .home-group h3 { margin-top: 34px; }
+.home .home-group .home-step { margin-top: 32px; }
+.home .home-group .home-step + h3 { margin-top: 10px; }
+/* Discover: asymmetric mosaic, the second row mirrors the first */
+.disc-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, clamp(300px, 40vw, 440px)); grid-template-areas: "brands brands brands brands brands styles styles styles wtext wtext wtext wtext" "btext btext btext btext builds builds builds detail detail detail detail detail"; gap: 16px; margin-top: 36px; }
+.disc-tile { position: relative; margin: 0; min-height: 0; overflow: hidden; border-radius: 24px; box-shadow: 0 0 0 1px var(--line), 0 26px 44px -20px rgba(0, 0, 0, 0.75); }
+.disc-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.disc-tile:hover img { transform: scale(1.04); }
+.disc-tile--brands { grid-area: brands; }
+.disc-tile--brands img { object-position: 50% 35%; }
+.disc-tile--styles { grid-area: styles; }
+.disc-tile--styles img { object-position: 50% 100%; }
+.disc-tile--builds { grid-area: builds; }
+.disc-tile--builds img { object-position: 50% 95%; }
+.disc-tile--detail { grid-area: detail; }
+/* The car photo and the parts list are two crops of one screenshot (603 x 1311; the list is 554 x 210 at 24, 962) */
+.disc-tile--detail { display: flex; flex-direction: column; background: #0D1B2A; }
+.disc-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.disc-photo img { object-position: 50% 23%; }
+.disc-parts { position: relative; flex: none; margin: 10px; aspect-ratio: 554 / 210; overflow: hidden; border-radius: 16px; }
+.disc-tile .disc-parts img { position: absolute; inset: auto; left: -4.33%; top: -458%; width: 108.84%; height: auto; max-width: none; transform: none; }
+.home .disc-text { align-self: center; margin: 0; padding: 0 clamp(4px, 1.5vw, 20px); font-size: clamp(0.95rem, 1.8vw, 1.3rem); line-height: 1.45; color: var(--text); }
+.disc-text--wheels { grid-area: wtext; }
+.disc-text--builds { grid-area: btext; text-align: right; }
+@media (max-width: 700px) {
+  .disc-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto 300px auto 300px; grid-template-areas: "wtext wtext wtext wtext wtext" "brands brands brands styles styles" "btext btext btext btext btext" "builds builds detail detail detail"; gap: 12px; }
+  .home .disc-text { padding: 8px 0; text-align: center; font-size: 0.95rem; }
+  .disc-tile { border-radius: 18px; }
+  .disc-parts { margin: 6px; border-radius: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .disc-tile img { transition: none; } .disc-tile:hover img { transform: none; } }
+
+/* Draft home page. Builds on ../styles.css and ../home.css without changing them. */
+.v2-hero { min-height: 100svh; display: flex; align-items: center; justify-content: center; gap: clamp(32px, 9vw, 128px); padding: 104px var(--gutter) 56px; background: radial-gradient(60% 60% at 70% 50%, rgba(189, 197, 240, 0.16), transparent 70%); }
+.v2-hero__copy { max-width: 540px; }
+.v2-hero h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+.v2-hero .lede { margin-top: 24px; }
+.v2-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.v2-phone { flex: none; width: clamp(220px, 26vw, 320px); padding: 6px; border-radius: 42px; background: #050c14; box-shadow: 0 0 0 1px rgba(166, 184, 193, 0.3), 0 40px 70px -30px rgba(0, 0, 0, 0.8); }
+.v2-phone video { display: block; width: 100%; aspect-ratio: 1080 / 2102; object-fit: cover; border-radius: 36px; }
+.home .v2-how { scroll-margin-top: 64px; }
+.v2-split { display: flex; align-items: center; justify-content: center; gap: clamp(32px, 8vw, 112px); max-width: 1000px; margin: 0 auto; padding: 32px var(--gutter); }
+.v2-split > div:not(.v2-phone):not(.v2-wheel) { max-width: 420px; }
+.v2-steps { display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 9vw, 128px); margin: 24px 0 0; padding: 0 var(--gutter); list-style: none; counter-reset: step; }
+.v2-steps li { counter-increment: step; display: flex; flex-direction: column; align-items: center; width: clamp(140px, 26vw, 280px); text-align: center; }
+.v2-steps .v2-phone { width: 100%; }
+.v2-step::before { content: counter(step); width: 34px; height: 34px; margin: 16px auto 10px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 700; }
+.v2-steps h3 { font-size: 1.15rem; }
+.v2-steps p { margin-top: 6px; font-size: 0.9rem; color: var(--text-dim); }
+
+/* Finishes: the three renders share one angle, so diagonal slices line up into a single wheel */
+.v2-finish { padding: 80px var(--gutter) 96px; overflow: hidden; background: radial-gradient(70% 60% at 50% 62%, #1b2c40 0%, #050c14 75%); }
+.v2-stage { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 6vw, 88px); margin-top: 56px; }
+.v2-split-wheel { position: relative; flex: none; width: min(700px, 60vw); aspect-ratio: 1; margin: -6% 0; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.6)); }
+.v2-split-wheel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* Stacked rather than butted together, which would leave hairlines at the joins */
+.v2-split-wheel img:nth-child(2) { clip-path: polygon(50% 0, 100% 0, 100% 100%, 30% 100%); }
+.v2-split-wheel img:nth-child(3) { clip-path: polygon(66% 0, 100% 0, 100% 100%, 46% 100%); }
+.device.v2-lab { flex: none; width: clamp(150px, 19vw, 230px); max-width: none; }
+@media (max-width: 760px) {
+  .v2-hero, .v2-split { flex-direction: column; text-align: center; }
+  .v2-actions { justify-content: center; }
+  .v2-phone { width: min(260px, 70vw); }
+  .v2-stage { flex-direction: column; margin-top: 36px; }
+  .v2-split-wheel { width: min(118%, 480px); margin: -8% 0; }
+  .device.v2-lab { width: 200px; }
+}
+.v2-hero .v2-phone video { aspect-ratio: 720 / 1418; }
+
+/* Tight vertical rhythm: sections size to their content, with one shared gap */
+.v2-hero { min-height: 0; padding-top: 92px; padding-bottom: 32px; }
+.home .lp-section, .v2-finish, .download { min-height: 0; padding-top: 32px; padding-bottom: 32px; }
+.home .v2-split { padding-top: 0; padding-bottom: 0; }
+.v2-stage { margin-top: 16px; }
+.v2-split-wheel { margin: -8% 0; }
+.home .home-head + .disc-grid { margin-top: 24px; }
+.footer { padding-top: 24px; padding-bottom: 24px; }
+@media (max-width: 760px) {
+  .v2-hero { padding-top: 84px; gap: 24px; }
+  .v2-stage { margin-top: 8px; gap: 8px; }
+}
+@media (max-width: 760px) { .v2-steps .v2-phone { padding: 4px; border-radius: 24px; } .v2-steps .v2-phone video { border-radius: 20px; } }
+
+/* More room inside each section */
+.home .lp-section, .v2-finish, .download { padding-top: 56px; padding-bottom: 56px; }
+.v2-hero { padding-top: 112px; padding-bottom: 56px; }
+.v2-steps, .v2-stage { margin-top: 44px; }
+.home .home-head + .disc-grid { margin-top: 44px; }
+@media (max-width: 760px) {
+  .home .lp-section, .v2-finish, .download { padding-top: 44px; padding-bottom: 44px; }
+  .v2-hero { padding-top: 100px; padding-bottom: 44px; gap: 32px; }
+  .v2-steps, .v2-stage, .home .home-head + .disc-grid { margin-top: 28px; }
+}
+
+/* Discover: screenshots sit back so the captions read first; hovering brings one forward */
+#discover .disc-tile { transition: filter 0.3s; filter: brightness(0.75) saturate(0.85); }
+#discover .disc-tile:hover { filter: none; }
+#discover .disc-text h3 { margin: 0; font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.1; color: var(--text); }
+#discover .disc-text p { margin-top: 12px; font-size: clamp(0.9rem, 1.3vw, 1.05rem); line-height: 1.5; color: var(--text-dim); }
+@media (min-width: 701px) {
+  #discover .disc-text--wheels { padding: 0 0 0 clamp(20px, 4.5vw, 56px); }
+  #discover .disc-text--builds { padding: 0 clamp(20px, 4.5vw, 56px) 0 0; }
+}
+
+/* Captions sit above their clips; equal caption heights keep the two phones level */
+.v2-steps { align-items: stretch; }
+.v2-step { flex: 1; margin-bottom: 24px; }
+.v2-step::before { margin-top: 0; }
+
+/* Finish Lab benefits */
+.v2-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); max-width: 960px; margin: 48px auto 0; padding: 0; list-style: none; }
+.v2-benefits li { border-top: 1px solid rgba(189, 197, 240, 0.35); padding-top: 20px; }
+.v2-benefits h3 { font-size: 1.15rem; line-height: 1.3; }
+.v2-benefits p { margin-top: 8px; font-size: 0.92rem; color: var(--text-dim); }
+@media (max-width: 760px) { .v2-benefits { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-top: 32px; text-align: center; } }
+
+/* How it works uses stills, cropped like the clips to drop the recording's black bars */
+.v2-steps .v2-phone img { display: block; width: 100%; aspect-ratio: 1080 / 2102; object-fit: cover; border-radius: 36px; }
+@media (max-width: 760px) { .v2-steps .v2-phone img { border-radius: 20px; } }
+
+/* Third card: a wink rather than a step, so it gets a mark instead of a number */
+.v2-steps { flex-wrap: wrap; gap: 32px clamp(16px, 5vw, 72px); }
+.v2-steps li.v2-bonus { counter-increment: none; }
+.v2-bonus .v2-step::before { content: "✓"; font-size: 1.2rem; background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+@media (min-width: 761px) { .v2-steps { flex-wrap: nowrap; } .v2-steps li { width: clamp(180px, 22vw, 260px); } }
+@media (max-width: 760px) { .v2-steps li { width: calc(50% - 8px); } }
+@media (max-width: 760px) { .v2-steps li { width: min(260px, 72vw); } #how .home-head { padding-inline: var(--gutter); } }
+
+/* Three promises in the hero */
+.v2-claims { display: grid; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; text-align: left; }
+.v2-claims li { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 18px; background: rgba(189, 197, 240, 0.09); box-shadow: inset 0 0 0 1px rgba(189, 197, 240, 0.28); }
+.v2-claims svg { flex: none; width: 28px; height: 28px; color: var(--accent); }
+.v2-claims h3 { font-size: 1.1rem; line-height: 1.25; }
+.v2-claims p { margin-top: 2px; font-size: 0.9rem; color: var(--text-dim); }
+@media (max-width: 760px) { .v2-claims { width: 100%; max-width: 360px; margin-inline: auto; } }
+/* Compact version of the hero points */
+.v2-claims { gap: 6px; margin-top: 22px; max-width: 420px; }
+.v2-claims li { gap: 12px; padding: 8px 14px; border-radius: 12px; }
+.v2-claims svg { width: 20px; height: 20px; }
+.v2-claims h3 { font-size: 0.92rem; }
+.v2-claims p { margin-top: 0; font-size: 0.78rem; }
+@media (max-width: 760px) { .v2-claims { max-width: 320px; } .v2-claims li { padding: 6px 12px; } }
+.v2-claims { gap: 14px; } .v2-claims li, .v2-claims li { padding: 0; background: none; box-shadow: none; border-radius: 0; } @media (max-width: 760px) { .v2-claims { max-width: 300px; } .v2-claims li { padding: 0; } }
+/* Captions below the images */
+.v2-step { flex: none; margin: 16px 0 0; }
+
+/* Closing panel: the one light block on the page */
+.v2-end { padding: 56px var(--gutter); }
+.v2-end__panel { display: flex; align-items: center; justify-content: space-between; gap: 40px; max-width: 960px; margin: 0 auto; padding: clamp(32px, 5vw, 56px); border-radius: 32px; background: var(--accent); color: var(--bg); }
+.v2-end h2 { max-width: 11em; font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.v2-end p { margin-top: 14px; font-size: 1.1rem; }
+.v2-end .btn { margin-top: 28px; background: var(--bg); color: var(--text); }
+.v2-end .btn:hover { background: var(--slate); }
+.v2-end__qr { flex: none; margin: 0; text-align: center; font-size: 0.85rem; font-weight: 600; }
+.v2-end__qr img { width: 180px; height: 180px; border-radius: 16px; background: #fff; image-rendering: pixelated; margin-bottom: 10px; }
+.v2-end [hidden] { display: none; }
+/* A phone can't scan its own screen */
+@media (max-width: 760px), (pointer: coarse) { .v2-end__qr { display: none; } .v2-end__panel { justify-content: center; text-align: center; } }
+/* One way in per device: the QR code on a computer, the button on a phone. The button stays if the code fails to load. */
+@media (min-width: 761px) and (pointer: fine) { .v2-end__panel:has(.v2-end__qr:not([hidden])) .btn { display: none; } }
+.v2-end__qr figcaption { max-width: 180px; }
+.v2-end__qr figcaption { font-size: 1rem; font-weight: 800; }
+.v2-end__qr figcaption { font-weight: 400; } .v2-end__qr figcaption strong { font-weight: 800; }
+/* The tiles are not links, so nothing reacts to the pointer */
+#discover .disc-tile:hover { filter: brightness(0.75) saturate(0.85); }
+#discover .disc-tile:hover img { transform: none; }
+/* Tighter crops with no tab bars, so the tiles can be brighter */
+#discover .disc-tile, #discover .disc-tile:hover { filter: brightness(0.9); }
+#discover .disc-tile--brands img { object-position: 0 0; }
+#discover .disc-tile--styles img { object-position: 50% 0; }
+#discover .disc-tile--builds img { object-position: 50% 100%; }
+@media (min-width: 701px) {
+  .disc-grid { grid-template-areas: "brands brands brands brands brands styles styles styles wtext wtext wtext wtext" "btext btext btext builds builds builds builds detail detail detail detail detail"; }
+  #discover .disc-text--builds { padding-right: clamp(8px, 1.5vw, 20px); }
+}
+@media (max-width: 700px) { .disc-grid { grid-template-rows: auto 240px auto 270px; } }
+/* Builds: two whole rows of cars, so the tile gets the wider slot */
+@media (min-width: 701px) { .disc-grid { grid-template-areas: "brands brands brands brands brands styles styles styles wtext wtext wtext wtext" "btext btext btext builds builds builds builds builds detail detail detail detail"; } }
+@media (max-width: 700px) { .disc-grid { grid-template-rows: auto 240px auto auto 300px; grid-template-areas: "wtext wtext wtext wtext wtext" "brands brands brands styles styles" "btext btext btext btext btext" "builds builds builds builds builds" "detail detail detail detail detail"; } .disc-tile--builds { aspect-ratio: 603 / 728; } }
+@media (max-width: 700px) { .disc-grid { grid-template-rows: auto 240px auto auto 390px; } }
