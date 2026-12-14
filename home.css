@@ -37,12 +37,12 @@
 .disc-tile--builds { grid-area: builds; }
 .disc-tile--builds img { object-position: 50% 95%; }
 .disc-tile--detail { grid-area: detail; }
-/* The car photo and the parts list are two crops of one screenshot (603 x 1311; the list is 554 x 210 at 24, 962) */
+/* The parts list is its own crop: positioning it inside the full screenshot broke in WebKit */
 .disc-tile--detail { display: flex; flex-direction: column; background: #0D1B2A; }
 .disc-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; }
 .disc-photo img { object-position: 50% 23%; }
-.disc-parts { position: relative; flex: none; margin: 10px; aspect-ratio: 554 / 210; overflow: hidden; border-radius: 16px; }
-.disc-tile .disc-parts img { position: absolute; inset: auto; left: -4.33%; top: -458%; width: 108.84%; height: auto; max-width: none; transform: none; }
+.disc-parts { flex: none; margin: 10px; overflow: hidden; border-radius: 16px; }
+.disc-tile .disc-parts img { position: static; display: block; width: 100%; height: auto; transform: none; }
 .home .disc-text { align-self: center; margin: 0; padding: 0 clamp(4px, 1.5vw, 20px); font-size: clamp(0.95rem, 1.8vw, 1.3rem); line-height: 1.45; color: var(--text); }
 .disc-text--wheels { grid-area: wtext; }
 .disc-text--builds { grid-area: btext; text-align: right; }
