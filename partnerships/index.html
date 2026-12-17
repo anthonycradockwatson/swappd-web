@@ -45,7 +45,7 @@
           <p class="lede">Bring interactive 3D customization and virtual try-on to your catalog</p>
           <div class="lp-hero__actions">
             <a class="btn btn--ghost" href="#experience">Explore the experience</a>
-            <a class="btn btn--accent" href="mailto:partnerships@swappd.app?subject=Partnership%20with%20Swappd">Get in touch</a>
+            <a class="btn btn--accent" href="#get-in-touch">Get in touch</a>
           </div>
         </div>
         <figure class="device lp-hero__phone"><div class="device__body"><img src="../assets/hero-ar.jpg" alt="An Aphero AF-2 wheel previewed on a car in the Swappd AR builder" width="720" height="1558" decoding="async"></div></figure>
@@ -160,11 +160,24 @@
     </section>
 
     <!-- 7. Closing -->
-    <section class="lp-section lp-close">
+    <section class="lp-section lp-close" id="get-in-touch">
       <div class="lp-wrap">
-        <h2>Let’s elevate your customer experience together</h2>
-        <p>Tell us about your brand and our team will guide you through the integration and help tailor the experience to your products</p>
-        <a class="btn" href="mailto:partnerships@swappd.app?subject=Partnership%20with%20Swappd">Get in touch</a>
+        <h2><span aria-hidden="true">🎁</span> Your first 5 wheels are on us!</h2>
+        <p>Our team will be in touch to guide you through an integration solution tailored to your products</p>
+        <form class="lp-form" data-email-form data-to="partnerships@swappd.app" data-subject="Partnership with Swappd">
+          <div class="field">
+            <label for="partner-email">Email address *</label>
+            <input type="email" id="partner-email" name="email" autocomplete="email" placeholder="you@brand.com" required>
+          </div>
+          <div class="field">
+            <label for="partner-link">Website / Instagram (optional)</label>
+            <input type="text" id="partner-link" name="Website / Instagram">
+          </div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <button type="submit" class="btn">Get in touch</button>
+          <p class="form-status" role="status"></p>
+          <p class="contact__backup">Or email us at <a href="mailto:partnerships@swappd.app">partnerships@swappd.app</a></p>
+        </form>
       </div>
     </section>
   </main>
@@ -180,5 +193,6 @@
   </footer>
 
   <script src="../main.js"></script>
+  <script src="../email-form.js"></script>
 </body>
 </html>

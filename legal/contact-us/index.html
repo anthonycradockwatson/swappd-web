@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Swappd - Contact</title>
-  <meta name="description" content="Get in touch with Swappd: feature requests, bug reports, feedback and parts requests.">
+  <meta name="description" content="Get in touch with Swappd: general inquiries, partnerships and app support.">
   <meta name="theme-color" content="#0D1B2A">
   <link rel="icon" type="image/svg+xml" href="../../assets/logo-white-favicon.svg">
   <link rel="stylesheet" href="../../styles.css">
@@ -36,77 +36,32 @@
   <main>
     <section class="contact">
       <div class="contact__head reveal">
-        <p class="eyebrow">Contact</p>
-        <h1>Swappd Support</h1>
-        <p class="lede">Get in touch, we read every message.</p>
+        <h1>Get in touch</h1>
+        <p class="lede">Have a question, an idea or want to explore working together? We’d love to hear from you.</p>
       </div>
 
       <div class="contact__card reveal">
-        <form id="support-form">
+        <h2>General inquiries &amp; partnerships</h2>
+        <form data-email-form data-to="info@swappd.app" data-subject="Swappd inquiry">
           <div class="field">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
+            <label for="email">Email address *</label>
             <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
           <div class="field">
-            <label for="topic">How can we help?</label>
-            <select id="topic" name="topic" required>
-              <option value="" disabled selected>Select a topic</option>
-              <option value="Feature Request">Feature request</option>
-              <option value="Bug Report">Bug report</option>
-              <option value="Feedback">Feedback</option>
-              <option value="Parts Request">Parts request</option>
-              <option value="Other">Other</option>
-            </select>
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
           </div>
-
-          <div class="parts-request-fields" id="parts-request-fields" aria-live="polite">
-            <p class="parts-request-title">Parts request details</p>
-            <div class="field">
-              <label for="part-type">Part type</label>
-              <select id="part-type" name="partType">
-                <option value="" selected>Select a part type</option>
-                <option value="Wheels">Wheels</option>
-                <option value="Front lips">Front lips</option>
-                <option value="Rear Diffusers">Rear Diffusers</option>
-                <option value="Side Skirts">Side Skirts</option>
-              </select>
-            </div>
-            <div class="field-grid">
-              <div class="field">
-                <label for="manufacturer">Manufacturer</label>
-                <input type="text" id="manufacturer" name="manufacturer" placeholder="e.g. Rays, Varis, Maxton">
-              </div>
-              <div class="field">
-                <label for="part-model">Model</label>
-                <input type="text" id="part-model" name="partModel" placeholder="Specific part model">
-              </div>
-            </div>
-            <div class="wheel-details" id="wheel-details">
-              <div class="field-grid">
-                <div class="field">
-                  <label for="wheel-colour">Wheel colour (optional)</label>
-                  <input type="text" id="wheel-colour" name="wheelColour" placeholder="e.g. Matte bronze">
-                </div>
-                <div class="field">
-                  <label for="wheel-size">Wheel size (optional)</label>
-                  <input type="text" id="wheel-size" name="wheelSize" placeholder="e.g. 18in, 19in">
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="field" id="message-field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell us what’s going on…" required></textarea>
-          </div>
-          <button type="submit" id="support-submit" class="btn">Send via email</button>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <button type="submit" class="btn">Send inquiry</button>
+          <p class="form-status" role="status"></p>
         </form>
+        <p class="contact__backup">Prefer email? <a href="mailto:info@swappd.app">info@swappd.app</a></p>
+      </div>
 
-        <p class="contact__backup">Prefer email directly? Reach us at <a href="mailto:alex@swappd.app">alex@swappd.app</a>.</p>
+      <div class="contact__card reveal">
+        <h2>App support</h2>
+        <p class="contact__intro">Having trouble with Swappd? Need help with your subscription, purchases or a technical issue?</p>
+        <p>Contact our support team at <a href="mailto:support@swappd.app">support@swappd.app</a></p>
       </div>
     </section>
   </main>
@@ -122,6 +77,6 @@
   </footer>
 
   <script src="../../main.js"></script>
-  <script src="../../contact.js"></script>
+  <script src="../../email-form.js"></script>
 </body>
 </html>
